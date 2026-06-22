@@ -5,43 +5,43 @@ import Time from "./componentes/Time";
 import Rodape from "./componentes/Rodape";
 
 function App() {
-  const times = [
+  const [times, setTimes] = useState([
     {
       nome: "Programação",
-      corPrimaria: "#57c278",
-      corSecundaria: "#d9f7e9",
+      
+      cor: "#d9f7e9",
     },
     {
       nome: "Front-End",
-      corPrimaria: "#82cffa",
-      corSecundaria: "#e8f8ff",
+      
+      cor: "#e8f8ff",
     },
     {
       nome: "Data Science",
-      corPrimaria: "#a6d157",
-      corSecundaria: "#f0f8e2",
+      
+      cor: "#f0f8e2",
     },
     {
       nome: "Devops",
-      corPrimaria: "#e06b69",
-      corSecundaria: "#fde7e8",
+      
+      cor: "#fde7e8",
     },
     {
       nome: "UX e Design",
-      corPrimaria: "#db6ebf",
-      corSecundaria: "#fae9f5",
+      
+      cor: "#fae9f5",
     },
     {
       nome: "Mobile",
-      corPrimaria: "#ffba05",
-      corSecundaria: "#fff5d9",
+      
+      cor: "#fff5d9",
     },
     {
       nome: "Inovação e Gestão",
-      corPrimaria: "#ff8a29",
-      corSecundaria: "#ffeedf",
+      
+      cor: "#ffeedf",
     },
-  ];
+  ]);
 
   const inicial = [
     {
@@ -220,6 +220,17 @@ function App() {
     console.log("deletando colaborador");
   }
 
+  function mudarCorDoTime(cor, nome) {
+    setTimes(
+      times.map((time) => {
+        if (time.nome === nome) {
+          time.cor = cor;
+        }
+        return time;
+      }),
+    );
+  }
+
   return (
     <div className="App">
       <Banner />
@@ -233,6 +244,7 @@ function App() {
         <h1>Minha organização</h1>
         {times.map((time, indice) => (
           <Time
+            mudarCor={mudarCorDoTime}
             key={indice}
             time={time}
             colaboradores={colaboradores.filter(
